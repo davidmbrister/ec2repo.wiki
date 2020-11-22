@@ -70,16 +70,6 @@ To manage the database, I tried using tableplus at some point, but had some trou
 - Check that it’s accessible at domain 
 - make sure you can migrate tables and if not refer to the caveat above.
 
-### **Cred**: 
-   #### Main EC2 Laravel App user creds:
-    UN: davidmurdockbrister@gmail.com
-    PW: tWQxVTscJd3fJ
-   #### EC2 Laravel App mysql connection:
-    UN: homestead
-    PW: 88Gxfr!ExnyrD
-
-
-
 ### how to get a basic deployment flow
 - clone the working setup on the server with rsync
 - docker-compose down and rm -r laravel-docker/*

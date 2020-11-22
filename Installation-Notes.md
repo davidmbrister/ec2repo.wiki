@@ -36,17 +36,17 @@ To manage the database, I tried using tableplus at some point, but had some trou
 > To log into mysql service from my localhost, this seems to work: `mysql -h localhost -P 3306 --protocol=tcp -u root -p`
 
 ## Deploy
-> - Set up Docker and Docker Compose on a remote Ubuntu server
-> - Send files to a server using rsync
-> - Use git and GitHub to commit, push, and pull files to a remote server
-> - Run docker-compose on the remote server to deploy your app
+ - Set up Docker and Docker Compose on a remote Ubuntu server
+ - Send files to a server using rsync
+ - Use git and GitHub to commit, push, and pull files to a remote server
+ - Run docker-compose on the remote server to deploy your app
 
 - change port to 80 in a docker-compose.prod.yaml
 - make sure you have a **non-root user** with sudo priveleges. These seems to be the case by default with ec2-user on an amazon-linux image
 - create a folder for the project in home/ec2-user/(laravel-docker)
 - use rsync. Syntax: rsync (options) (location) (destination)
-- my rsync command `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" . ec2-user@ec2-13-59-233-171.us-east-2.compute.amazonaws.com:/home/ec2-user/laravel-docker`
-- after rsyncing from local project root, SSH back into server `ssh -i "~/.ssh/CkecPair.pem" ec2-user@ec2-13-59-233-171.us-east-2.compute.amazonaws.com`
+- my rsync command `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" . ec2-user@{domain}.compute.amazonaws.com:/home/ec2-user/laravel-docker`
+- after rsyncing from local project root, SSH back into server `ssh -i "~/.ssh/CkecPair.pem" ec2-user@{domain}.compute.amazonaws.com`
 
 ### downloading docker and docker-compose
 - great gist for Amazon Linux docker installation: 
@@ -59,8 +59,8 @@ To manage the database, I tried using tableplus at some point, but had some trou
 - docker-compose down
 - sudo rm -r laravel-docker/*
 - rsync the files back to the server
-  - Download: `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" ec2-user@ec2-13-59-233-171.us-east-2.compute.amazonaws.com:/home/ec2-user/laravel-docker/* .`
-  - Upload: `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" . ec2-user@ec2-13-59-233-171.us-east-2.compute.amazonaws.com:/home/ec2-user/laravel-docker`
+  - Download: `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" ec2-user@{domain}.compute.amazonaws.com:/home/ec2-user/laravel-docker/* .`
+  - Upload: `rsync -avzhe "ssh -i ~/.ssh/CkecPair.pem" . ec2-user@{domain}.compute.amazonaws.com:/home/ec2-user/laravel-docker`
   - (update: use `rsync -avzh . ec2:/home/ec2-user/laravel-docker`)
 - Make sure nginx build file has EXPOSE 80 (it seemed not to work without this line)
 - check passwords in docker-compose.prod.yml and in .env
@@ -90,15 +90,15 @@ To manage the database, I tried using tableplus at some point, but had some trou
 *Youtube comment with fair considerations*
 "This is a good guide, and I'm sure one many people will be interested in. A few things worth noting for anyone watching:
 Please do not expose 3306 (MySQL) to the internet! Either change the docker-compose file to remove the port binding or setup a firewall on the host machine. On a Ubuntu machine, enabling the firewall is simple:
-# Allow SSH access (you need this for remote access)
+- Allow SSH access (you need this for remote access)
 sudo ufw allow ssh
-# Allow HTTP (port 80. You need this for web traffic)
+- Allow HTTP (port 80. You need this for web traffic)
 sudo ufw allow http
-# Enable the firewall
+- Enable the firewall
 sudo ufw enable
 **You can add more advanced rules if you want to secure access to SSH from your own IP address**. Using a search engine of your choice look for something like "ubuntu ufw rules".
 If you're using SSL you also need to enable HTTPS access:
-# Allow HTTPS (port 443)
+- Allow HTTPS (port 443)
 sudo ufw allow https
 You can still access MySQL even with it behind a firewall using a program like datagrip or mysqlworkbench. Both of these programs have options for managing remote MySQL instaces over ssh.
 
